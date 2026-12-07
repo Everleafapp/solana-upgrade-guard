@@ -49,7 +49,7 @@ program's own key domain, so a secret used for a Leaf Vault yields different key
 | | |
 |---|---|
 | Signed proposal | one 2,887-byte v1 transaction (SIMD-0385) |
-| Execute (upgrade CPI, 13.8 KB sample program) | 16,959 CU |
+| Execute (upgrade CPI, 13.8 KB sample program, cargo-build-sbf 4.0.0) | 16,959 CU (14,752 CU for the 10.5 KB build from cargo-build-sbf 4.5.0) |
 | End to end: deploy, hand over, propose, cancel, refusals, upgrade | PASS, [runs/2026-12-07-local-validator-e2e.md](runs/2026-12-07-local-validator-e2e.md) |
 
 ## Quick start
@@ -65,6 +65,9 @@ cargo test                         # unit tests + litesvm program tests (real up
 ./scripts/e2e.sh                   # local validator end to end (SOLANA_BIN=<agave>/bin if not on PATH)
 ./scripts/verify-build.sh          # two clean builds, same hash
 ```
+
+The hashes in `runs/` come from cargo-build-sbf 4.0.0 (platform-tools v1.53). Another platform-tools version produces
+other bytes, so compare hashes only between builds made with the same one.
 
 `tools/guard-tool` computes keys, code hashes, guard addresses and signed instruction data:
 

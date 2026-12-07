@@ -20,3 +20,19 @@ the validator matches mainnet. Throwaway keys and WOTS secret in a temporary fol
 | call the sample | "sample v2" |
 
 Result: PASS. Nothing was sent to any public cluster.
+
+## Second run: fresh clone, other toolchain
+
+The pre-push check with `leaf-wots` pinned by git commit (same day): fresh clone, `cargo fmt --check`, clippy with
+`-D warnings`, 17 Rust tests, the v1 layout test and the same end to end, this time built with cargo-build-sbf 4.5.0
+(platform-tools v1.57, from the Agave 4.4.2 release bundle) instead of 4.0.0.
+
+| step | result |
+|---|---|
+| sample v2 buffer | 10,544 data bytes (the newer platform tools produce a smaller program) |
+| ProposeUpgrade / Cancel | v1 transactions, 2,887 / 2,758 bytes |
+| refusals | NothingPending, NotReady, LeafUsed, as above |
+| Execute after the delay | upgraded, 14,752 CU |
+| call the sample | "sample v2" |
+
+Result: PASS.

@@ -11,7 +11,11 @@
 | build 2 `upgrade_guard.so` SHA-256 | `5ae496b9b510de49f5dcc9980055f31a37025c9522718b6f7d617db332968cc0` |
 | result | identical |
 
-What this shows: the build is deterministic on one machine and toolchain. It does not show that another machine gets
+A third build, from a fresh clone in a different folder with the same cargo-build-sbf 4.0.0, gave the same
+`5ae496b9…8cc0`. The same commit built with cargo-build-sbf 4.5.0 (platform-tools v1.57, the one in the Agave 4.4.2
+release bundle) gives other bytes (`cedae971…a83f`): compare hashes only between builds made with the same toolchain.
+
+What this shows: the build is deterministic on one machine and toolchain, whatever folder it is built in. It does not show that another machine gets
 the same bytes; that needs a pinned container build (for example `solana-verify build`), which is not done yet. Anyone
 can compare the hash of a deployed guard (`solana program dump` then `shasum -a 256`, trailing zero padding trimmed)
 with a build of the tagged commit.
