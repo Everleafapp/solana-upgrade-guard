@@ -1,0 +1,23 @@
+[package]
+name = "guard-sample"
+description = "A tiny program that logs its version: the upgrade target of the end-to-end test"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+no-entrypoint = []
+# Build with --features v2 for the second version.
+v2 = []
+
+[dependencies]
+solana-program = "=4.0.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))', 'cfg(feature, values("custom-heap", "custom-panic"))'] }
