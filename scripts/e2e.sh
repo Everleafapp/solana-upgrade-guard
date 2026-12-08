@@ -13,7 +13,7 @@ LEDGER=$(mktemp -d)
 ${BIN}solana-test-validator --ledger "$LEDGER" --reset --quiet --bpf-program "$GUARD" target/deploy/upgrade_guard.so \
   --deactivate-feature B8JJXCy5amZyWG9r7EnUYLwzXSXTxG7GZ1qZ1qggo83g &
 VALIDATOR=$!
-trap 'kill $VALIDATOR 2>/dev/null; wait $VALIDATOR 2>/dev/null; rm -rf "$LEDGER"' EXIT
+trap 'rc=$?; kill $VALIDATOR 2>/dev/null || true; wait $VALIDATOR 2>/dev/null || true; rm -rf "$LEDGER"; exit $rc' EXIT
 for _ in $(seq 1 60); do ${BIN}solana -u l cluster-version >/dev/null 2>&1 && break; sleep 1; done
 echo "validator $(${BIN}solana -u l cluster-version)"
 node e2e/run.mjs --rpc http://127.0.0.1:8899 --guard-program "$GUARD" --delay "${DELAY:-8}"
