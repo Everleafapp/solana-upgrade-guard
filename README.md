@@ -44,13 +44,15 @@ The signature scheme comes from the `leaf-wots` crate in
 [Everleafapp/leaf-vault-solana](https://github.com/Everleafapp/leaf-vault-solana), pinned by commit, under this
 program's own key domain, so a secret used for a Leaf Vault yields different keys here.
 
-## Measured (local validator, 2026-12-07)
+## Measured (local validator)
 
 | | |
 |---|---|
 | Signed proposal | one 2,887-byte v1 transaction (SIMD-0385) |
 | Execute (upgrade CPI, 13.8 KB sample program, cargo-build-sbf 4.0.0) | 16,959 CU (14,752 CU for the 10.5 KB build from cargo-build-sbf 4.5.0) |
 | End to end: deploy, hand over, propose, cancel, refusals, upgrade | PASS, [runs/2026-12-07-local-validator-e2e.md](runs/2026-12-07-local-validator-e2e.md) |
+| Squads v4 (cloned from mainnet) vault transaction executing the guard's upgrade, 2026-12-08 | 711-byte transaction, 46,838 CU for Squads + guard + loader ([runs/2026-12-08-squads-local.md](runs/2026-12-08-squads-local.md)) |
+| Squads veto (vault transaction -> CosignerCancel) | 512 bytes, 23,923 CU |
 
 ## Quick start
 
@@ -81,11 +83,38 @@ cargo run --release -p guard-tool -- sign --seed-file my.seed --epoch 0 --leaf 0
 
 It does not track used leaves: never sign two different actions with one leaf.
 
+## With a Squads multisig
+
+`scripts/e2e-squads.sh` starts a local validator with the guard loaded and the **Squads v4 program and its program
+config cloned from mainnet** (`--clone-upgradeable-program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf`, read only;
+the same program id is listed for devnet in Squads' v4 repository), then runs `e2e/squads.mjs`:
+
+1. a 2-of-3 Squads multisig is created; its vault (index 0) becomes the guard's co-signer;
+2. a sample program's upgrade authority goes to the guard (delay 30 s);
+3. an upgrade proposed with a one-time key is **vetoed by the multisig** (a vault transaction that calls the guard's
+   `CosignerCancel`);
+4. a second proposal: the multisig approves a vault transaction that calls the guard's `Execute`; executing it before
+   the delay is refused by the guard inside the Squads call; after the delay it upgrades the program
+   (Squads → guard → loader);
+5. the upgrade authority is handed to the Squads vault through the guard, and the multisig then upgrades the program
+   on its own.
+
+Refusals on the way: a stranger's veto, Execute without the co-signer's signature or with a stranger as co-signer,
+one approval of two, a non-member approving, a reused one-time key, executing a Squads transaction twice, a new guard
+for a program the guard no longer holds. Results with signatures, sizes and compute units: [runs/](runs/).
+
+```sh
+./scripts/build.sh && (cd e2e && npm ci)
+./scripts/e2e-squads.sh     # SOLANA_BIN=<agave>/bin, RPC_PORT=<port> and CLONE_URL=<mainnet rpc> are optional
+```
+
 ## Status and limits
 
-- Not deployed anywhere public. A devnet deployment needs devnet SOL from a faucet that requires a person.
-- The co-signer is tested with an ordinary key. A Squads vault signs the same way through the Squads program, but no
-  test runs through a deployed Squads program.
+- Not deployed anywhere public (checked 2026-12-08: no devnet SOL yet; the public airdrop was rate-limited).
+  `DEVNET_KEYPAIR=<funded devnet keypair> ./scripts/deploy-devnet.sh` deploys the guard and runs the Squads flow on
+  devnet against the Squads v4 program deployed there.
+- The co-signer is tested with an ordinary key (litesvm) and with a real Squads v4 multisig: the mainnet Squads v4
+  program cloned into a local validator (see "With a Squads multisig" above). Not yet run on devnet.
 - The guard program itself must be deployed immutable, or its own upgrade authority becomes the weak point.
 - Loader v4 programs are not supported.
 

@@ -1260,14 +1260,14 @@ dependencies = [
 
 [[package]]
 name = "guard-sample"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "solana-program",
 ]
 
 [[package]]
 name = "guard-tool"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "hex",
  "leaf-wots",
@@ -4010,7 +4010,7 @@ dependencies = [
 
 [[package]]
 name = "upgrade-guard"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "leaf-wots",
  "litesvm",
