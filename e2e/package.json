@@ -1,6 +1,6 @@
 {
   "name": "upgrade-guard-e2e",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "End-to-end test of the Upgrade Guard on a local solana-test-validator",
   "license": "MIT",
@@ -13,6 +13,7 @@
     "e2e": "node run.mjs"
   },
   "dependencies": {
-    "@solana/web3.js": "1.98.4"
+    "@solana/web3.js": "1.98.4",
+    "@sqds/multisig": "2.1.4"
   }
 }
