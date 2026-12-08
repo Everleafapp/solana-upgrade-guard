@@ -1,0 +1,237 @@
+{
+  "network": "local",
+  "guardProgram": "B5g37vTYrTWFGe1z2Bh5YcFoPzLvVw2FDwUNQL5W4nen",
+  "squadsProgram": "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf",
+  "delay": 30,
+  "rows": [
+    {
+      "step": "Squads v4 program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf present (1470416 bytes of program data)",
+      "result": "ok"
+    },
+    {
+      "step": "Squads multisigCreateV2: 2 of 3, time lock 0",
+      "result": "ok",
+      "sig": "2faCFsW4KXJQKawTYhka5ktPBsSGQ9q5rekpMvxbzEgdAX48ww75QzfE4BWmLbp7NnWpmmj3jyMg2JXPdHqUnwfY",
+      "bytes": 519,
+      "cu": 16560
+    },
+    {
+      "step": "multisig HPE5dRvaif23d3qEZ8X7Pb223zRBgg82zkoVzA1D6XAg, vault JA4R1xmf8VoYGBFSqU6YmZGvkLHW435j6ZdrqNDxe7Ji",
+      "result": "ok"
+    },
+    {
+      "step": "sample deployed 9yqPdgGzwXVbQQTzhtcn5bLKx2FumkbPMS3Amm5mcNa2: Program log: sample v1",
+      "result": "ok"
+    },
+    {
+      "step": "loader SetAuthority to the guard + guard Init (delay 30 s, co-signer = Squads vault)",
+      "result": "ok",
+      "sig": "64YteFSLtkk2gjUVwb7wqPTFPaUHaiQNPcV7P3bMhj7dHL579a7sVYHQFwqWHo7gL2uKLpYzsBT1gXMsE81hNtyg",
+      "bytes": 483,
+      "cu": 10717
+    },
+    {
+      "step": "upgrade authority is the guard 7AN5cDowctZHB9oJLTCYW3Tv9qNFZBGmH4NskYQrUw8g",
+      "result": "ok"
+    },
+    {
+      "step": "buffer 7FqSENVvbhbM1oGpXYfBJENQB9wSwZyTjRhx2rSUcow1 with sample v2 (13808 bytes), authority = guard",
+      "result": "ok"
+    },
+    {
+      "step": "ProposeUpgrade, one-time key leaf 0 (v1 transaction)",
+      "result": "ok",
+      "sig": "FSp79YSbjE6i8LLUwnNCUoNp7RdA1iRW24UqePngYK1G8vXXX3kgm8TQJWfMtZGkkZW7fdTZX9f97r1TMtpac1h",
+      "bytes": 2887,
+      "cu": 102115
+    },
+    {
+      "step": "CosignerCancel signed by a stranger",
+      "result": "guard MissingCosigner",
+      "expect": "guard MissingCosigner"
+    },
+    {
+      "step": "Squads #1 guard CosignerCancel: vaultTransactionCreate + proposalCreate (member 1)",
+      "result": "ok",
+      "sig": "59zdWAwqVZ3QxYWMAqVDvPB7ZjVyUsAhRk6szRrP398Rd4ZbSBkFwPCAv9EF6rCtQ185M2Wk5xe2SbV9Rf3DpFdP",
+      "bytes": 547,
+      "cu": 43138
+    },
+    {
+      "step": "Squads #1: approve (member 1)",
+      "result": "ok",
+      "sig": "dRVihgbtpsjAkMjKTJ3JXXQUMHFjX2j47LU5cEUfM1NW5gymyyYuuW8SZRGAiECjBMWbwEEzWpCnb9m6taEhzmY",
+      "bytes": 341,
+      "cu": 8562
+    },
+    {
+      "step": "Squads #1: execute with 1 approval of 2",
+      "result": "Squads InvalidProposalStatus",
+      "expect": "Squads InvalidProposalStatus"
+    },
+    {
+      "step": "Squads #1: a non-member approves",
+      "result": "Squads NotAMember",
+      "expect": "Squads NotAMember"
+    },
+    {
+      "step": "Squads #1: approve (member 2)",
+      "result": "ok",
+      "sig": "5sXo4bH4mgkeEkseB1o93zxJM3rNmQTWyRNU786LcEgj778G5c1KpZy6tg3DhDg3e1WYpa3R8KZ8sxQvR8zzhReH",
+      "bytes": 341,
+      "cu": 9493
+    },
+    {
+      "step": "Squads #1: execute -> the guard's pending upgrade is cancelled by the multisig",
+      "result": "ok",
+      "sig": "4xscVsB88p17BPCxeuK8HYxpQ5HLyC23qEoFaop2Xgp9AFJEr32t79zMp6sPEL7JZCHBFgRgB8L1t4ReGjpsAWEa",
+      "bytes": 512,
+      "cu": 23923
+    },
+    {
+      "step": "guard Execute after the veto",
+      "result": "guard NothingPending",
+      "expect": "guard NothingPending"
+    },
+    {
+      "step": "ProposeUpgrade with leaf 0 again",
+      "result": "guard LeafUsed",
+      "expect": "guard LeafUsed"
+    },
+    {
+      "step": "ProposeUpgrade, leaf 1 (the delay starts)",
+      "result": "ok",
+      "sig": "3AudphN6YyBNNuLBLACgY8GAwxSoNEgZ5qTTcuCdu72vpKFUpa9VdBPk12XU5DV6qpbAsXgTPjYoZti2M2Bn9Bgx",
+      "bytes": 2887,
+      "cu": 99785
+    },
+    {
+      "step": "Squads #2 guard Execute (upgrade), co-signed by the vault: vaultTransactionCreate + proposalCreate (member 1)",
+      "result": "ok",
+      "sig": "5GhsfwbXafnb4GHDPLNg1Dy7HeLT1j3kHsHzqbSS7PM7NwxxVLMU38zKbdQXcjdWYAtxDWvPH7jcRj1XFHQU5yLr",
+      "bytes": 779,
+      "cu": 44249
+    },
+    {
+      "step": "Squads #2: approve (member 1)",
+      "result": "ok",
+      "sig": "4XmmTxvFZ2PCHfLhRGTkdzU7hfKoKJFrHq5MTbxzG5bPhEZiSMf5xVHWabErTuNh9RYv2kMRc2pAL7MfH838vD3i",
+      "bytes": 341,
+      "cu": 8562
+    },
+    {
+      "step": "Squads #2: approve (member 2)",
+      "result": "ok",
+      "sig": "7kCnHH9iqegJaKkJRiZ1PxgKKGshe1wkoFFpPvZV61uhfVzVMnmXBRXBtuGA5i56eZFaoMNpvz2WQMzHuYcuvgH",
+      "bytes": 341,
+      "cu": 9493
+    },
+    {
+      "step": "Squads #2: execute before the guard's delay",
+      "result": "guard NotReady",
+      "expect": "guard NotReady"
+    },
+    {
+      "step": "guard Execute after the delay, co-signer account present but not signing",
+      "result": "guard MissingCosigner",
+      "expect": "guard MissingCosigner"
+    },
+    {
+      "step": "guard Execute after the delay, a stranger signing as co-signer",
+      "result": "guard MissingCosigner",
+      "expect": "guard MissingCosigner"
+    },
+    {
+      "step": "Squads #2: execute after the delay -> guard Execute -> loader Upgrade (Squads -> guard -> loader)",
+      "result": "ok",
+      "sig": "64vQwPcHpvKhrrwNsvdrHjMT6gi1cjnh5PVSdoiySyHJPDTYE28xr5TqggWy7isKvs7Bmy5Mi46FGScZL6EWYVW3",
+      "bytes": 711,
+      "cu": 46838
+    },
+    {
+      "step": "sample says: Program log: sample v2",
+      "result": "ok"
+    },
+    {
+      "step": "Squads #2: execute again",
+      "result": "Squads InvalidProposalStatus",
+      "expect": "Squads InvalidProposalStatus"
+    },
+    {
+      "step": "ProposeSetAuthority to the Squads vault, leaf 2",
+      "result": "ok",
+      "sig": "4HcJeYcHKqn3UenrY8PaxN6QKoRSpCjWxGEp5FWdxhNRWsr34z6zs1aZK5kDR5PGyQxZt7ZNtTSbT1ARSqi3gkjU",
+      "bytes": 2790,
+      "cu": 101659
+    },
+    {
+      "step": "Squads #3 guard Execute (set authority), co-signed by the vault: vaultTransactionCreate + proposalCreate (member 1)",
+      "result": "ok",
+      "sig": "5KJSL9Vifbi5vhB7DaAuGC2DySdrhqiohRwnwq4dwCvHcwNQ26QhDcBXYw21nRETwgsuHy4kTuxvwTpxYfZJbBhm",
+      "bytes": 747,
+      "cu": 43460
+    },
+    {
+      "step": "Squads #3: approve (member 2)",
+      "result": "ok",
+      "sig": "4ojiw77eM7rj8gN3bJ9KKfYvR4tBBLUbGUAPKT8mZqBX8dao55d7p291KZMjGudeSArA99Wrjmid7grG2b3Qh2ge",
+      "bytes": 341,
+      "cu": 8622
+    },
+    {
+      "step": "Squads #3: approve (member 3)",
+      "result": "ok",
+      "sig": "58M72mfYgWRe2TsieJdWdziqns2bi4yXcCYrkC53wqkVwYEMFY19cURsqFvGLb1kefismWSNmnMFVx325pZQT2MQ",
+      "bytes": 341,
+      "cu": 9444
+    },
+    {
+      "step": "Squads #3: execute -> the upgrade authority moves to the Squads vault",
+      "result": "ok",
+      "sig": "2Yq9Di5mmBtrBAwSGJv6km3xx7Zf2F5tVrTponLeUrreBSeagAt26122cpAUTte9CS4dYZUNhy4DWd6XquNXbUXg",
+      "bytes": 678,
+      "cu": 38281
+    },
+    {
+      "step": "upgrade authority is now the Squads vault",
+      "result": "ok"
+    },
+    {
+      "step": "Squads #4 loader Upgrade signed by the vault (no guard): vaultTransactionCreate + proposalCreate (member 1)",
+      "result": "ok",
+      "sig": "m87ymhEszpUoZAhBAXZK6uyfV8RrFYcteTDwutTTKPCYoKEYp75AArn9gw7PRWBDMdvwCFc74F3YVnkBC2FWaok",
+      "bytes": 716,
+      "cu": 41403
+    },
+    {
+      "step": "Squads #4: approve (member 1)",
+      "result": "ok",
+      "sig": "6JAbGH1P7EnJJxJ92xtst4piYFye4YsTgo5YF6tF8P2P2byDXCReHaNvichGFRoTJ1VXoWgvQaivPuQC9Pjv9fg",
+      "bytes": 341,
+      "cu": 8562
+    },
+    {
+      "step": "Squads #4: approve (member 3)",
+      "result": "ok",
+      "sig": "2pPbd1mQgr1HBrmb2Yd3cHxzvKjH9ZHdCL42C9tFtXmoF8wFKx6VwAUWWLEQjdFu3T7u98JTBeKoArXKrTPi8Yw7",
+      "bytes": 341,
+      "cu": 9444
+    },
+    {
+      "step": "Squads #4: execute -> loader Upgrade",
+      "result": "ok",
+      "sig": "5kjknBCqkK8VAyqUUw9APxPk8FNFZaV8BuYgRpayj2tFnZYdG8nRHEr8qv9vY6Wp2yPZikVucbjxSTgWAvKYuEYb",
+      "bytes": 645,
+      "cu": 29441
+    },
+    {
+      "step": "sample says: Program log: sample v1",
+      "result": "ok"
+    },
+    {
+      "step": "a new guard Init for the program while the Squads vault holds its authority",
+      "result": "guard NotTheAuthority",
+      "expect": "guard NotTheAuthority"
+    }
+  ]
+}
